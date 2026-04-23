@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineClique — Movie Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Background grain + orbs -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="showView('home'); return false;">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">CineClique</span>
+      </a>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="home" onclick="showView('home')">Discover</button>
+        <button class="nav-btn" data-view="actor-search" onclick="showView('actor-search')">By Actor</button>
+      </nav>
+      <div class="header-stats" id="header-stats">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HOME VIEW ── -->
+  <main id="view-home" class="view active">
+
+    <section class="hero">
+      <p class="hero-eyebrow">Graph-powered discovery</p>
+      <h1 class="hero-title">Find Your <em>Next</em><br/>Obsession</h1>
+      <p class="hero-sub">Recommendations built from actor networks, genre clusters & community graphs.</p>
+    </section>
+
+    <!-- Search + Filter Bar -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="text" placeholder="Search movies…" autocomplete="off" />
+        <button class="clear-btn" id="clear-search" aria-label="Clear">✕</button>
+      </div>
+      <div class="filter-controls">
+        <select id="genre-filter"><option value="">All Genres</option></select>
+        <select id="sort-select">
+          <option value="rating">Top Rated</option>
+          <option value="rating_count">Most Rated</option>
+          <option value="title">A–Z</option>
+          <option value="budget">By Budget</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Movie Grid -->
+    <div id="movies-grid" class="movies-grid"></div>
+    <div id="loading" class="loading hidden">
+      <span class="spinner"></span> Loading…
+    </div>
+    <div id="empty-state" class="empty-state hidden">
+      <span>🎬</span>
+      <p>No movies found. Try a different search.</p>
+    </div>
+
+  </main>
+
+  <!-- ── ACTOR SEARCH VIEW ── -->
+  <main id="view-actor-search" class="view hidden">
+    <section class="hero hero--small">
+      <h2 class="hero-title">Browse by <em>Actor</em></h2>
+      <p class="hero-sub">Find every film an actor appeared in.</p>
+    </section>
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="actor-input" type="text" placeholder="Search actor name…" autocomplete="off" />
+      </div>
+    </div>
+    <div id="actor-results" class="actor-results"></div>
+  </main>
+
+  <!-- ── MOVIE DETAIL MODAL ── -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
